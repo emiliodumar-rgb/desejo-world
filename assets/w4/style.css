@@ -1563,3 +1563,11 @@ main:has(> .pc-wrap:last-child) + .foot { margin-top: 0; }
 }
 .join .join-kicker { font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--blue); margin-bottom: 12px; }
 .join .lead-print { box-shadow: 0 12px 30px rgba(60, 20, 30, .18), 0 1px 3px rgba(20, 24, 40, .12); }
+
+/* Residency offerings, pared back (29/11/2026): heading + two serif columns, then the stays */
+.off-head { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); }
+.off-head .off-copy { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--ink); max-width: 48ch; }
+.off-head .off-copy p + p { margin-top: .85em; }
+.offer li { font-family: var(--serif); font-size: 17px; line-height: 1.45; }
+.offerings .addons { font-family: var(--serif); font-style: italic; font-size: 17px; text-align: center; color: var(--mute); }
+@media (max-width: 900px) { .off-head { grid-template-columns: 1fr; } }
