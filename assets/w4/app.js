@@ -149,7 +149,7 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 })();
 
 /* ── FORMS (contact + residency) ─────────────────── */
-/* Both post to the Google Apps Script that emails Emilio. The script can't
+/* Both post to the Google Apps Script that emails the studio inbox. The script can't
    answer cross-origin, so the request goes "no-cors": we only hear back if
    the network itself fails. */
 $$('form.cform').forEach(form => {
