@@ -307,3 +307,21 @@ $$('form.cform').forEach(form => {
   addEventListener('resize', request);
   addEventListener('load', update);
 })();
+
+/* ── TILES: hovering flicks through the project's photos, one every half second ── */
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.tile[data-frames]').forEach(tile => {
+    const alt = tile.querySelector('.alt');
+    const frames = tile.dataset.frames.split('|').filter(Boolean);
+    if (!alt || frames.length < 2) return;
+    let timer = null, i = 0, loaded = false;
+    tile.addEventListener('mouseenter', () => {
+      if (!loaded) { frames.forEach(f => { const im = new Image(); im.src = f; }); loaded = true; }
+      i = 0;
+      clearInterval(timer);
+      timer = setInterval(() => { i = (i + 1) % frames.length; alt.src = frames[i]; }, 500);
+    });
+    tile.addEventListener('mouseleave', () => { clearInterval(timer); timer = null; alt.src = frames[0]; });
+  });
+})();
