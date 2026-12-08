@@ -234,7 +234,7 @@ $$('form.cform').forEach(form => {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(data)
-    }).then(finish).catch(() => {
+    }).then(() => { if (window.fbq) fbq('track', 'Lead'); finish(); }).catch(() => {
       btn.disabled = false;
       const body = [
         'Name: ' + val('name'), val('brand') && 'Brand: ' + val('brand'), 'Email: ' + val('email'),
