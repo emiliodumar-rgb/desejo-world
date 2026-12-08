@@ -1571,3 +1571,7 @@ main:has(> .pc-wrap:last-child) + .foot { margin-top: 0; }
 .offer li { font-family: var(--serif); font-size: 17px; line-height: 1.45; }
 .offerings .addons { font-family: var(--serif); font-style: italic; font-size: 17px; text-align: center; color: var(--mute); }
 @media (max-width: 900px) { .off-head { grid-template-columns: 1fr; } }
+
+/* Meta pixel notice (required by Meta's Business Tools Terms): one quiet line, no banner */
+.foot-pixel { margin: 6px 0 0; max-width: 34ch; font-size: 11px; line-height: 1.45; color: rgba(238, 237, 234, .55); }
+.foot-pixel a { color: inherit; }
