@@ -24,7 +24,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Annie+Use+Your+Telescope&family=Anton&family=Archivo:wght@800;900&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/w4/style.css?v=1796971957">
   <script>
-  if (/(^|\.)desejo\.world$/.test(location.hostname)) !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  var _eu = /^(Europe\/|Atlantic\/(Madeira|Azores|Canary|Faroe|Reykjavik)|Asia\/(Nicosia|Famagusta)|Arctic\/)/.test((Intl.DateTimeFormat().resolvedOptions().timeZone) || '');
+  if (!_eu && /(^|\.)desejo\.world$/.test(location.hostname)) !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
@@ -102,7 +103,7 @@
           <button type="submit" class="send">Send it</button>
           <span class="cform-msg" role="status" aria-live="polite"></span>
         </div>
-        <p class="cform-note">A person reads every enquiry. <a class="u" href="privacy.html">How we handle your details</a></p>
+        <p class="cform-note">Your details are handled under our <a class="u" href="privacy.html">Privacy Notice</a>.</p>
       </form>
       <div class="cform-done" hidden tabindex="-1">
         <h2 class="hand">Got it, thank you!</h2>
