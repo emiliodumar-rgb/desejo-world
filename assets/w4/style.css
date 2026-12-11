@@ -1575,3 +1575,14 @@ main:has(> .pc-wrap:last-child) + .foot { margin-top: 0; }
 /* Meta pixel notice (required by Meta's Business Tools Terms): one quiet line, no banner */
 .foot-pixel { margin: 6px 0 0; max-width: 34ch; font-size: 11px; line-height: 1.45; color: rgba(238, 237, 234, .55); }
 .foot-pixel a { color: inherit; }
+
+/* Privacy page (11 Dec 2026): one quiet reading column */
+.legal { max-width: 640px; margin: 0 auto; padding: 0 var(--pad) 90px; }
+.legal .hand { font-size: clamp(54px, 7vw, 96px); margin-bottom: 14px; }
+.legal .lede { color: var(--mute); margin-bottom: 34px; }
+.legal section { padding: 26px 0; border-top: 1px solid rgba(0, 0, 0, .1); }
+.legal h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; margin: 0 0 12px; }
+.legal p { font-size: 16px; line-height: 1.65; }
+.legal p + p { margin-top: 1em; }
+.cform-note { margin: 14px 0 0; font-size: 12px; color: inherit; opacity: .72; }
+.cform-note a { color: inherit; }
