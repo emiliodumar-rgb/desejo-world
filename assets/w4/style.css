@@ -1586,3 +1586,28 @@ main:has(> .pc-wrap:last-child) + .foot { margin-top: 0; }
 .legal p + p { margin-top: 1em; }
 .cform-note { margin: 14px 0 0; font-size: 12px; color: inherit; opacity: .72; }
 .cform-note a { color: inherit; }
+
+
+/* Newsletter band at the top of the dark footer (16 Dec 2026) */
+.foot-news { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 6vw, 90px); align-items: end; padding: 0 var(--pad) clamp(50px, 8vh, 80px); margin-bottom: clamp(40px, 6vh, 64px); border-bottom: 1px solid rgba(238, 237, 234, .14); }
+.foot-news h2 { font-size: clamp(38px, 4.2vw, 60px); line-height: 1; margin: 0 0 14px; color: #FFFFFF; }
+.foot-news p { font-size: 15px; line-height: 1.6; max-width: 46ch; color: rgba(238, 237, 234, .78); }
+.nform { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 14px 18px; align-items: end; }
+.nform .hp { position: absolute; left: -9999px; }
+.nf { display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(238, 237, 234, .6); }
+.nf em { font-style: normal; text-transform: none; letter-spacing: 0; }
+.nf input { font: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; color: #FFFFFF; background: transparent; border: 0; border-bottom: 1px solid rgba(238, 237, 234, .35); padding: 8px 0; border-radius: 0; outline: none; }
+.nf input:focus { border-bottom-color: #FFFFFF; }
+.nf.bad input { border-bottom-color: #E8806B; }
+.nsend { font: inherit; font-size: 14px; font-weight: 600; background: #EEEDEA; color: #252527; border: 0; border-radius: 999px; padding: 12px 24px; cursor: pointer; transition: background .2s; }
+.nsend:hover { background: #9DB2E8; }
+.nsend[disabled] { opacity: .5; cursor: default; }
+.nmsg { grid-column: 1 / -1; margin: 0; min-height: 1.4em; font-size: 13px !important; color: rgba(238, 237, 234, .75); }
+.nmsg.err { color: #E8806B; }
+@media (max-width: 900px) {
+  .foot-news { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .nform { grid-template-columns: 1fr; }
+  .nsend { justify-self: start; }
+}

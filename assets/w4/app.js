@@ -325,3 +325,58 @@ $$('form.cform').forEach(form => {
     tile.addEventListener('mouseleave', () => { clearInterval(timer); timer = null; alt.src = frames[0]; });
   });
 })();
+
+
+/* ── NEWSLETTER: footer sign-up ("Postcards from Deséjo") ──────────
+   Posts to MailerLite when the endpoint is a MailerLite form, otherwise
+   to the enquiry script, which emails it in as "Newsletter sign-up". */
+$$('.nform').forEach(form => {
+  const msg = $('.nmsg', form), btn = $('.nsend', form);
+  const v = n => (form.elements[n].value || '').trim();
+  const say = (t, bad) => { msg.textContent = t; msg.classList.toggle('err', !!bad); };
+  form.addEventListener('input', () => form.querySelector('.nf').classList.remove('bad'));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (v('website')) { form.reset(); say('You’re on the list. Thank you!'); return; }
+    const email = form.elements.email;
+    if (!v('email') || !email.checkValidity()) {
+      email.closest('.nf').classList.add('bad');
+      say('That email doesn’t look quite right.', true);
+      email.focus();
+      return;
+    }
+    $$('.nf', form).forEach(x => x.classList.remove('bad'));
+    const url = form.dataset.endpoint, ml = /mailerlite/.test(url);
+    const opts = ml
+      ? { method: 'POST', mode: 'no-cors',
+          body: new URLSearchParams({ 'fields[email]': v('email'), 'fields[company]': v('brand'), 'ml-submit': '1', 'anticsrf': 'true' }) }
+      : { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            'Contact name': v('brand') || v('email'), 'Brand': v('brand'), 'Email': v('email'),
+            'What are we making': 'Newsletter sign-up',
+            'Additional notes': 'Signed up to Postcards from Deséjo on ' + location.pathname + '. Add them to the newsletter list.',
+            'Source': 'desejo' }) };
+    btn.disabled = true;
+    say('Signing you up...');
+    fetch(url, opts).then(() => {
+      if (window.fbq) fbq('track', 'CompleteRegistration');
+      form.reset();
+      btn.disabled = false;
+      say(ml ? 'Nearly there: check your inbox to confirm.' : 'You’re on the list. Thank you!');
+    }).catch(() => {
+      btn.disabled = false;
+      say('Hmm, that didn’t go through. Try again, or email hello@desejo.world.', true);
+    });
+  });
+});
+
+
+/* "Sign up to our newsletter" links: glide to the footer sign-up and put the cursor in the email field */
+$$('a[href="#postcards"]').forEach(a => a.addEventListener('click', e => {
+  const band = $('#postcards');
+  if (!band) return;
+  e.preventDefault();
+  band.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  history.replaceState(null, '', '#postcards');
+  setTimeout(() => { const i = $('.nform input[name="email"]'); if (i) i.focus({ preventScroll: true }); }, 700);
+}));
